@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generate Icons</title>
+</head>
+<body>
+  <h2>Icon Generator for Chrome Extension</h2>
+  <p>Open this file in a browser and click the button to generate PNG icons</p>
+  <canvas id="canvas" style="display:none;"></canvas>
+  <button onclick="generateIcons()">Generate Icons</button>
+  <div id="status"></div>
+  
+  <script>
+    async function generateIcons() {
+      const sizes = [16, 48, 128];
+      const canvas = document.getElementById('canvas');
+      const ctx = canvas.getContext('2d');
+      const status = document.getElementById('status');
+      
+      for (const size of sizes) {
+        canvas.width = size;
+        canvas.height = size;
+        
+        // Background
+        ctx.fillStyle = '#4285F4';
+        ctx.beginPath();
+        ctx.roundRect(0, 0, size, size, size * 0.18);
+        ctx.fill();
+        
+        // Checkmark
+        ctx.fillStyle = 'white';
+        ctx.font = `bold ${size * 0.6}px Arial`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('✓', size / 2, size / 2 + size * 0.05);
+        
+        // Download
+        const dataUrl = canvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.download = `icon${size}.png`;
+        link.href = dataUrl;
+        link.click();
+        
+        status.innerHTML += `<p>Generated icon${size}.png</p>`;
+      }
+      
+      status.innerHTML += '<p><strong>All icons generated!</strong></p>';
+    }
+  </script>
+</body>
+</html>

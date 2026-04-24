@@ -1,0 +1,46 @@
+{
+  "fillData": {
+    "text": {
+      "firstName": "John",
+      "lastName": "Doe",
+      "email": "john.doe@example.com",
+      "phone": "+1-555-0123",
+      "address": "123 Main Street",
+      "city": "New York",
+      "state": "NY",
+      "zipCode": "10001",
+      "country": "United States",
+      "company": "Acme Corp",
+      "jobTitle": "Software Engineer",
+      "username": "johndoe123",
+      "password": "SecurePass123!",
+      "website": "https://example.com"
+    },
+    "numbers": {
+      "age": "28",
+      "quantity": "1",
+      "price": "99.99"
+    },
+    "dates": {
+      "birthdate": "1995-06-15",
+      "startDate": "2024-01-01",
+      "endDate": "2024-12-31"
+    },
+    "selects": {
+      "gender": "male",
+      "country": "US",
+      "month": "01",
+      "year": "1995"
+    }
+  },
+  "openAI": {
+    "apiKey": "",
+    "model": "gpt-4o-mini",
+    "enabled": true
+  },
+  "settings": {
+    "autoFill": false,
+    "highlightFields": true,
+    "showNotifications": true
+  }
+}
